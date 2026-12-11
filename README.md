@@ -1,6 +1,6 @@
 # Nursing Simulation Hub
 
-[Open the Nursing Simulation Hub](https://octc-instructional-design.github.io/nursing-simulation-hub/) · GitHub Pages deployment pending.
+[Open the Nursing Simulation Hub](https://octc-instructional-design.github.io/nursing-simulation-hub/)
 
 A student-facing directory for finding nursing simulation materials and opening Microsoft Forms. Students use their saved PDF to turn in the assignment in Blackboard.
 
