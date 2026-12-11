@@ -35,7 +35,7 @@ function link(label, href, className) {
 function renderCourse(course) {
   document.title = `${course.code} · Nursing Simulation Hub`;
   const main = document.querySelector("main");
-  const hero = element("div", "", "hero");
+  const hero = element("div", "", "hero open-heading");
   hero.append(
     link("← All courses", "./", "back"),
     element("p", course.code, "course-code"),
@@ -48,8 +48,12 @@ function renderCourse(course) {
   }
 
   for (const simulation of course.simulations) {
-    const card = element("article", "", "simulation");
-    card.append(element("h3", simulation.title));
+    const card = element("article", "", "simulation simulation-card");
+    const title = element("h3", "", "simulation-title");
+    const icon = element("span", "", "simulation-icon");
+    icon.setAttribute("aria-hidden", "true");
+    title.append(icon, element("span", simulation.title));
+    card.append(title);
     if (simulation.description) card.append(element("p", simulation.description));
     if (simulation.guidanceUrl) {
       card.append(link("View simulation guidance →", simulation.guidanceUrl, "button"));

@@ -8,6 +8,7 @@
   --navy: #011d41;
   --panel: #00467f;
   --gold: #e7a614;
+  --sky: #3bb3e5;
   --muted: #44566d;
 }
 
@@ -46,6 +47,14 @@ body.hub {
 .hub .button { color: var(--navy); background: var(--gold); }
 .hub .button:hover { background: #ffd468; }
 .hub .handoff, .hub .form-context { color: #e4effa; }
+.hub .simulation-card {
+  color: var(--navy);
+  background: #fff;
+}
+.hub .simulation-card a:not(.button) { color: var(--panel); }
+.hub .simulation-card .handoff,
+.hub .simulation-card .form-context { color: var(--muted); }
+.hub .simulation-card a:focus-visible { outline-color: var(--panel); }
 
 .wordmark {
   display: inline-flex;
@@ -94,12 +103,13 @@ main {
 }
 
 .hero p { margin-bottom: 0; color: #e4effa; }
-.course-intro {
+.open-heading {
   padding: .75rem 0 1.25rem;
   background: none;
   border: 0;
 }
 .hero .course-code { margin: 0 0 .55rem; }
+.hub .hero .course-code { color: var(--sky); }
 .hero a { color: var(--gold); }
 .hero a:focus-visible { outline-color: var(--gold); }
 .back { display: inline-block; margin-bottom: 1.25rem; }
@@ -139,7 +149,7 @@ h2 { font-size: 1.15rem; margin: 1.5rem 0 .75rem; }
   white-space: nowrap;
 }
 .course-title { grid-column: 1 / -1; font-weight: 650; }
-.hub .course-title { color: #3bb3e5; }
+.hub .course-title { color: var(--sky); }
 .course-arrow {
   grid-column: 2;
   grid-row: 1;
@@ -159,6 +169,20 @@ h2 { font-size: 1.15rem; margin: 1.5rem 0 .75rem; }
 }
 
 .simulation h3 { margin: 0; font-size: 1.3rem; }
+.simulation h3.simulation-title {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.simulation-icon {
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  border-radius: .5rem;
+  background: #e4f5fc url("assets/clipboard-check.svg") center / 1.5rem no-repeat;
+}
 .form-context { color: var(--muted); font-size: .875rem; }
 .instructions { display: block; margin-bottom: .8rem; }
 
