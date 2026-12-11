@@ -4,10 +4,9 @@ const courses = [
     title: "Nursing Practice I",
     simulations: [
       {
-        title: "Simulation documentation pilot",
-        description: "Use instructor-provided sample information for this test.",
-        formUrl: "https://forms.cloud.microsoft/r/zhPB3f0FaY",
-        pilot: true,
+        title: "Focused assessment during a transfer",
+        description: "Practice observing and documenting a change during a simulated bed-to-chair transfer.",
+        guidanceUrl: "simulation-transfer.html",
       },
     ],
   },
@@ -49,6 +48,11 @@ function renderCourse(course) {
     const card = element("article", "", "simulation");
     card.append(element("h3", simulation.title));
     if (simulation.description) card.append(element("p", simulation.description));
+    if (simulation.guidanceUrl) {
+      card.append(link("View simulation guidance →", simulation.guidanceUrl, "button"));
+      main.append(card);
+      continue;
+    }
     if (simulation.instructionsUrl) {
       card.append(link("View lab instructions", simulation.instructionsUrl, "instructions"));
     }

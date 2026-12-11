@@ -16,9 +16,9 @@ Open http://localhost:8000. The site uses plain HTML, CSS, and JavaScript and ha
 
 ## Add a simulation
 
-Edit the course list in `dashboard.js`. Each simulation needs a student-facing `title` and a Microsoft Forms response `formUrl`. Add a `description` for a short instruction, an `instructionsUrl` for a handout or guidance page, and a `blackboardUrl` for the assignment when those links are available.
+Edit the course list in `dashboard.js`. Each simulation needs a student-facing `title`. Use `formUrl` to link straight to Microsoft Forms or `guidanceUrl` to open a dedicated simulation page with its own form button. Add a `description` for a short instruction, an `instructionsUrl` for a handout or guidance page, and a `blackboardUrl` for the assignment when those links are available.
 
-NSG 101 contains a clearly labeled pilot that opens the tester form. Its course placement is a placeholder. Replace it with an instructor-confirmed simulation and response link before sharing the site with students.
+NSG 101 contains a fictional practice scenario about observing and documenting a change during a transfer. The guidance page opens the tester form. Replace this example with an instructor-confirmed simulation and response link before assigning the hub to students.
 
 ## Lab tablet and Blackboard links
 
