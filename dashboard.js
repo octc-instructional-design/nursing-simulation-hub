@@ -7,6 +7,9 @@ const courses = [
         title: "Focused assessment during a transfer",
         description: "Practice observing and documenting a change during a simulated bed-to-chair transfer.",
         guidanceUrl: "simulation-transfer.html",
+        formUrl: "https://forms.cloud.microsoft/r/zhPB3f0FaY",
+        printUrl: "print-transfer.html",
+        pilot: true,
       },
     ],
   },
@@ -69,10 +72,40 @@ function renderCourse(course) {
   }
 }
 
+function renderInstructorIndex(index) {
+  for (const course of courses) {
+    const section = element("section", "", "simulation");
+    section.append(element("h2", `${course.code} · ${course.title}`));
+    if (course.simulations.length === 0) {
+      section.append(element("p", "No simulation resources listed yet."));
+    }
+    for (const simulation of course.simulations) {
+      section.append(element("h3", simulation.title));
+      if (simulation.pilot) section.append(element("p", "Practice example"));
+      const links = element("ul", "");
+      for (const [label, url] of [
+        ["Student guidance", simulation.guidanceUrl || simulation.instructionsUrl],
+        [simulation.pilot ? "Microsoft Forms tester" : "Microsoft Forms", simulation.formUrl],
+        ["Printable backup", simulation.printUrl],
+      ]) {
+        if (!url) continue;
+        const item = element("li", "");
+        item.append(link(label, url));
+        links.append(item);
+      }
+      section.append(links);
+    }
+    index.append(section);
+  }
+}
+
 const requestedCourse = new URLSearchParams(window.location.search).get("course");
 const course = courses.find(({ code }) => code === requestedCourse);
+const instructorIndex = document.querySelector("#instructor-courses");
 
-if (course) {
+if (instructorIndex) {
+  renderInstructorIndex(instructorIndex);
+} else if (course) {
   renderCourse(course);
 } else {
   const courseList = document.querySelector("#courses");
