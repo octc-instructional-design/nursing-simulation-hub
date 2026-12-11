@@ -32,6 +32,13 @@ function link(label, href, className) {
   return anchor;
 }
 
+function formLink(label, href, className) {
+  const anchor = link(`${label} (new tab)`, href, className);
+  anchor.target = "_blank";
+  anchor.rel = "noopener";
+  return anchor;
+}
+
 function renderCourse(course) {
   document.title = `${course.code} · Nursing Simulation Hub`;
   const main = document.querySelector("main");
@@ -63,10 +70,10 @@ function renderCourse(course) {
     if (simulation.instructionsUrl) {
       card.append(link("View lab instructions", simulation.instructionsUrl, "instructions"));
     }
-    const formLabel = simulation.pilot ? "Open test form ↗" : "Record lab experience ↗";
+    const formLabel = simulation.pilot ? "Open test form" : "Record lab experience";
     card.append(
       element("p", `${course.code} · Microsoft Forms`, "form-context"),
-      link(formLabel, simulation.formUrl, "button"),
+      formLink(formLabel, simulation.formUrl, "button"),
       element("p", "For assigned submissions, save your PDF and upload it to Blackboard from your own device.", "handoff"),
     );
     if (simulation.blackboardUrl) {
@@ -87,14 +94,14 @@ function renderInstructorIndex(index) {
       section.append(element("h3", simulation.title));
       if (simulation.pilot) section.append(element("p", "Practice example"));
       const links = element("ul", "");
-      for (const [label, url] of [
-        ["Student guidance", simulation.guidanceUrl || simulation.instructionsUrl],
-        [simulation.pilot ? "Microsoft Forms tester" : "Microsoft Forms", simulation.formUrl],
-        ["Printable backup", simulation.printUrl],
+      for (const [label, url, makeLink] of [
+        ["Student guidance", simulation.guidanceUrl || simulation.instructionsUrl, link],
+        [simulation.pilot ? "Microsoft Forms tester" : "Microsoft Forms", simulation.formUrl, formLink],
+        ["Printable backup", simulation.printUrl, link],
       ]) {
         if (!url) continue;
         const item = element("li", "");
-        item.append(link(label, url));
+        item.append(makeLink(label, url));
         links.append(item);
       }
       section.append(links);
